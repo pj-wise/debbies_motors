@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  /* Colour */
+  --color-ivory: #f4efe6;
+  --color-paper: #eae2d3;
+  --color-ink: #1c1a17;
+  --color-stone: #5c554c;
+  --color-rule: #cfc5b4;
+  --color-charcoal: #211e1b;
+  --color-charcoal-raised: #2a2622;
+  --color-charcoal-rule: #3a3530;
+  --color-ivory-muted: #bdb5a8;
+  --color-rosso: #b3141c;
+  --color-rosso-deep: #94111a;
+  --color-brass: #7a5b2e;
+  --color-brass-light: #c8a970;
+
+  /* Type families (wired to next/font CSS variables in app/layout.tsx) */
+  --font-display: var(--font-cormorant), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale (fluid, 360 → 1440) */
+  --text-display: clamp(2.75rem, 1.6rem + 5.1vw, 5.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.015em;
+  --text-h1: clamp(2.5rem, 1.75rem + 3.4vw, 4.25rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h2: clamp(2rem, 1.55rem + 2vw, 3rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.18em;
+
+  /* Layout */
+  --container-page: 76rem;
+  --spacing-section: clamp(5rem, 3.8rem + 5vw, 8rem);
+  --spacing-header: 4.5rem;
+
+  /* Motion */
+  --ease-atelier: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+    interpolate-size: allow-keywords;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-ivory font-sans text-base leading-[1.7] text-ink antialiased;
+    /* Paper grain: ~2.5% fractal noise. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    @apply bg-rosso text-ivory;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rosso);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-brass-light);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium text-balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility label {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 3rem;
+  }
+}
+
+@utility hairline {
+  border-color: var(--color-rule);
+}
+
+/* Fade-and-rise on scroll: CSS scroll-driven, no JS, motion-safe only. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 22%;
+    }
+  }
+}
+
+/* Accordion: smooth height via ::details-content where supported. */
+details.accordion::details-content {
+  block-size: 0;
+  overflow: clip;
+}
+details.accordion[open]::details-content {
+  block-size: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  details.accordion::details-content {
+    transition:
+      block-size 0.35s var(--ease-atelier),
+      content-visibility 0.35s allow-discrete;
+  }
+}
+details.accordion > summary {
+  list-style: none;
+}
+details.accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Drop cap for editorial body copy. */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 4.25em;
+  line-height: 0.8;
+  padding: 0.08em 0.1em 0 0;
+  color: var(--color-rosso);
+}
+
+/* Native dialog used for the full-screen mobile menu. */
+dialog.menu-dialog {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+dialog.menu-dialog::backdrop {
+  background: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.menu-dialog[open] {
+    animation: menu-in 0.28s var(--ease-atelier);
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

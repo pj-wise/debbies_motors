@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#211e1b"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#c8a970" stroke-width="1"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="30" fill="#f4efe6">DM</text>
+  <rect x="22" y="49" width="20" height="2" fill="#b3141c"/>
+</svg>
