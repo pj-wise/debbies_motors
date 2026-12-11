@@ -92,4 +92,46 @@ async function emit(pipeline, name, { webp = 72, avif = 50 } = {}) {
   await emit(pipeline, "engine-sketch", { webp: 70, avif: 50 });
 }
 
+// 5. Marque badges (Ferrari, Lamborghini, Bugatti), cropped from the old-site
+//    screenshot, the only copy supplied. Source pixels are ~60px tall, so they
+//    are upscaled 3x and turned into ink-on-transparent PNGs for small display.
+{
+  const snap = path.join(
+    ROOT,
+    "debbie_motors_assets",
+    "Snapshots (Before)",
+    "Debbiemotors Snapshot.png",
+  );
+  const marques = [
+    ["marque-ferrari", { left: 1218, top: 100, width: 52, height: 67 }],
+    ["marque-lamborghini", { left: 1280, top: 102, width: 47, height: 63 }],
+    ["marque-bugatti", { left: 1336, top: 110, width: 58, height: 44 }],
+  ];
+  for (const [name, box] of marques) {
+    const grey = await sharp(snap)
+      .extract(box)
+      .flatten({ background: "#ffffff" })
+      .greyscale()
+      .trim({ background: "#ffffff", threshold: 30 })
+      .resize({ height: 180, kernel: "lanczos3" })
+      .normalise()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const { width, height } = grey.info;
+    const rgba = Buffer.alloc(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      // Luminance -> alpha; colour fixed to the site's ink (#1c1a17).
+      const a = 255 - grey.data[i];
+      rgba[i * 4] = 0x1c;
+      rgba[i * 4 + 1] = 0x1a;
+      rgba[i * 4 + 2] = 0x17;
+      rgba[i * 4 + 3] = a < 24 ? 0 : a;
+    }
+    await sharp(rgba, { raw: { width, height, channels: 4 } })
+      .png({ compressionLevel: 9 })
+      .toFile(path.join(OUT, `${name}.png`));
+    console.log(`${name}: ${width}x${height}`);
+  }
+}
+
 console.log("done");

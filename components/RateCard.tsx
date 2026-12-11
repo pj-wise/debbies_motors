@@ -1,3 +1,4 @@
+import { Odometer } from "@/components/Odometer";
 import { formatRate, type Rate } from "@/content/rates";
 import { cn } from "@/lib/cn";
 
@@ -16,8 +17,10 @@ export function RateCard({
     <article
       aria-labelledby={`rate-${rate.id}`}
       className={cn(
-        "reveal relative flex flex-col border p-6 sm:p-8",
-        dark ? "border-charcoal-rule bg-charcoal-raised" : "border-rule bg-ivory",
+        "reveal relative flex flex-col border p-6 transition-colors duration-500 sm:p-8",
+        dark
+          ? "border-charcoal-rule bg-charcoal-raised hover:border-brass-light/50"
+          : "border-rule bg-ivory hover:border-brass/50",
       )}
     >
       {/* corner registration marks */}
@@ -40,7 +43,7 @@ export function RateCard({
           {rate.qualifier}
         </span>
         <span className="font-display text-[3.5rem] leading-none font-medium tabular-nums sm:text-[4rem]">
-          {formatRate(rate.amount)}
+          <Odometer value={rate.amount} prefix="$" label={formatRate(rate.amount)} />
         </span>
         <span className={cn("text-sm", dark ? "text-ivory-muted" : "text-stone")}>
           / {rate.unit}

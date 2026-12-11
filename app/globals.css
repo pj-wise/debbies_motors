@@ -45,6 +45,7 @@
 
   /* Motion */
   --ease-atelier: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes rise {
@@ -195,5 +196,238 @@ dialog.menu-dialog::backdrop {
   from {
     opacity: 0;
     transform: translateY(-8px);
+  }
+}
+
+/* ═════════════════════════ Motion system ═════════════════════════
+   Everything below is decorative and gated on prefers-reduced-motion.
+   Load animations are time-based (hero only); everything else is
+   scroll-driven (animation-timeline) so it needs no JavaScript and
+   simply renders static where unsupported. Keyframes only declare
+   "from", so the resting state is always the element's normal style. */
+
+/* Structural (safe without motion): masked line wrapper for headings. */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.mask-line > span {
+  display: block;
+}
+
+/* Odometer digits (rates) */
+.odo {
+  --odo-h: 1.1em;
+  display: inline-flex;
+  view-timeline-name: --odo;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.odo-cell {
+  display: inline-block;
+  height: var(--odo-h);
+  overflow: hidden;
+  line-height: var(--odo-h);
+}
+.odo-col {
+  display: block;
+  transform: translateY(calc(var(--d) * var(--odo-h) * -1));
+}
+.odo-col > span {
+  display: block;
+  height: var(--odo-h);
+}
+
+/* Sweep underline for text links */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+:where(a, button):hover .link-sweep,
+:where(a, button):focus-visible .link-sweep {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ── Load sequence (hero) ── */
+  .load-line > span {
+    animation: line-up 1.15s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 150ms);
+  }
+  .load-fade {
+    animation: rise 1s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 150ms);
+  }
+  .load-rule {
+    transform-origin: left;
+    animation: rule-in 1.4s var(--ease-out-expo) 0.35s both;
+  }
+  .load-settle {
+    animation: settle 3.2s var(--ease-out-expo) both;
+  }
+
+  /* ── Page transitions (React <ViewTransition>) ── */
+  ::view-transition-old(.page) {
+    animation: vt-out 0.22s var(--ease-atelier) both;
+  }
+  ::view-transition-new(.page) {
+    animation: vt-in 0.55s var(--ease-out-expo) 0.08s both;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rule-draw {
+      transform-origin: left;
+      animation: rule-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+    .wipe {
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 45%;
+    }
+    .wipe img {
+      animation: zoom-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .parallax {
+      animation: parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .odo-col {
+      animation: odo linear both;
+      animation-timeline: --odo;
+      animation-range: entry 0% cover 25%;
+    }
+    .slide-x {
+      animation: slide-x linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .pop {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 35%;
+    }
+    .rise-big {
+      animation: rise-big linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes zoom-settle {
+  from {
+    transform: scale(1.14);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(8%) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(-8%) rotate(1deg);
+  }
+}
+@keyframes parallax {
+  to {
+    transform: translateY(12%);
+  }
+}
+@keyframes odo {
+  from {
+    transform: translateY(0);
+  }
+}
+@keyframes slide-x {
+  from {
+    transform: translateX(4%);
+  }
+  to {
+    transform: translateX(-34%);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes rise-big {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Anchor the fixed header during page transitions; let clicks pass through. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

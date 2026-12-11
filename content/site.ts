@@ -40,8 +40,8 @@ export const site = {
   ],
   memberships: ["iATN member since 2013"],
   social: [
-    { label: "Facebook", href: TODO("Facebook profile URL") },
-    { label: "Instagram", href: TODO("Instagram profile URL") },
+    { label: "Facebook", href: "https://www.facebook.com/debbiemotors" },
+    { label: "Instagram", href: "https://www.instagram.com/debbiemotors/" },
     { label: "iATN", href: TODO("iATN member profile URL") },
   ],
   paymentMethods: ["Visa", "MasterCard", "American Express"],

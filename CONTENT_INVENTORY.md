@@ -9,13 +9,13 @@ copy-edits a line, that is noted in the "New site" column.
 
 ## 1. Global
 
-| Element                   | Existing copy / content                                                 | New site                                                                                    |
-| ------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Nav                       | HOME · SERVICES · ABOUT ME · CONTACT · FAQ's (anchor links, non-sticky) | Home · Services · About · Rates & FAQ · Contact (separate pages, sticky header)             |
-| Social icons              | iATN badge ("Member Since 2013"), Facebook icon, Instagram icon         | iATN membership mentioned as text; social links → `[[TODO]]` URLs not visible in screenshot |
-| Marque badges (top-right) | Ferrari prancing horse, Lamborghini bull, Bugatti "EB"                  | **Removed** (third-party trademarks; brief forbids Ferrari marks)                           |
-| Logo                      | Engine line-sketch + "Debbie Motors" script + "Automobile services"     | Typographic wordmark + retouched engine sketch (cam-cover lettering removed)                |
-| Footer                    | "© 2018 by Debbie Motors" / "CA. REG #AC102897070 \| B.A.R. #ARD289420" | Kept; copyright year made current                                                           |
+| Element                   | Existing copy / content                                                 | New site                                                                                                                                                                                                                                |
+| ------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nav                       | HOME · SERVICES · ABOUT ME · CONTACT · FAQ's (anchor links, non-sticky) | Home · Services · About · Rates & FAQ · Contact (separate pages, sticky header)                                                                                                                                                         |
+| Social icons              | iATN badge ("Member Since 2013"), Facebook icon, Instagram icon         | iATN membership mentioned as text; social links → `[[TODO]]` URLs not visible in screenshot                                                                                                                                             |
+| Marque badges (top-right) | Ferrari prancing horse, Lamborghini bull, Bugatti "EB"                  | Shown in a small "Marques serviced" band on Home at the client's request (decision recorded 2026-12-11), extracted from the screenshot (`marque-*.png`, ~60 px source, upscaled), with a non-affiliation notice there and in the footer |
+| Logo                      | Engine line-sketch + "Debbie Motors" script + "Automobile services"     | Typographic wordmark + retouched engine sketch (cam-cover lettering removed)                                                                                                                                                            |
+| Footer                    | "© 2018 by Debbie Motors" / "CA. REG #AC102897070 \| B.A.R. #ARD289420" | Kept; copyright year made current                                                                                                                                                                                                       |
 
 ## 2. Home / hero
 
@@ -86,7 +86,7 @@ Form fields: Name \* · Email \* · Phone · Address · Message · [Send]
 
 - Founder's name
 - Business hours
-- Facebook / Instagram / iATN profile URLs
+- iATN profile URL
 - Beverly Hills street address (only the Gardena mailing address is published)
 - Production domain (assumed `https://www.debbiemotors.com` — confirm)
 - Careers: specific open roles

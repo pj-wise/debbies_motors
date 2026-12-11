@@ -28,12 +28,15 @@ export function SectionHeading({
   const dark = tone === "dark";
   return (
     <header className={cn("reveal", className)}>
-      <div
-        className={cn(
-          "flex items-baseline justify-between gap-6 border-t pt-4",
-          dark ? "border-charcoal-rule" : "border-rule",
-        )}
-      >
+      <div className="relative flex items-baseline justify-between gap-6 pt-4">
+        <span
+          aria-hidden
+          className={cn(
+            "rule-draw absolute inset-x-0 top-0 h-px",
+            dark ? "bg-charcoal-rule" : "bg-rule",
+          )}
+        />
+        <span aria-hidden className="rule-draw absolute top-0 left-0 h-px w-10 bg-rosso" />
         <p className={cn("label tabular-nums", dark ? "text-brass-light" : "text-brass")}>
           <span aria-hidden>{number} / </span>
           <span className="sr-only">Section {number}: </span>

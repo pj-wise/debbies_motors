@@ -54,6 +54,7 @@ export function Header() {
       <div aria-hidden className="h-header" />
 
       <header
+        style={{ viewTransitionName: "site-header" }}
         className={cn(
           "fixed inset-x-0 top-0 z-50 border-b bg-ivory transition-[height,border-color,box-shadow] duration-300 ease-atelier",
           condensed
@@ -62,7 +63,7 @@ export function Header() {
         )}
       >
         <div className="container-page flex h-full items-center justify-between gap-6">
-          <Link href="/" className="flex min-h-11 items-center" aria-label={`${site.name}, home`}>
+          <Link href="/" className="flex min-h-11 items-center">
             <Wordmark
               size="md"
               className={cn(
@@ -70,6 +71,7 @@ export function Header() {
                 condensed && "scale-[0.86]",
               )}
             />
+            <span className="sr-only">, home</span>
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">

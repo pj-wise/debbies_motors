@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Wordmark } from "@/components/Wordmark";
+import { marqueDisclaimer } from "@/content/marques";
 import { MaybeTodo, Todo } from "@/components/Todo";
 import { bookingCta, isTodo, mainNav, site } from "@/content/site";
 
@@ -13,7 +14,10 @@ async function CurrentYear() {
 export function Footer() {
   const { mailing, workshop } = site;
   return (
-    <footer className="on-dark bg-charcoal text-ivory-muted" aria-labelledby="footer-heading">
+    <footer
+      className="on-dark overflow-hidden bg-charcoal text-ivory-muted"
+      aria-labelledby="footer-heading"
+    >
       <h2 id="footer-heading" className="sr-only">
         Site footer
       </h2>
@@ -106,6 +110,13 @@ export function Footer() {
         </nav>
       </div>
 
+      {/* Editorial signature: oversized wordmark rising into view (decorative). */}
+      <div aria-hidden className="overflow-hidden select-none">
+        <p
+          data-wordmark="Debbie Motors"
+          className="rise-big container-page font-display text-[clamp(3.5rem,15.5vw,14.5rem)] leading-[0.85] font-medium tracking-[-0.02em] whitespace-nowrap text-charcoal-raised italic before:content-[attr(data-wordmark)]"
+        />
+      </div>
       <div className="border-t border-charcoal-rule">
         <div className="container-page flex flex-col gap-2 py-6 text-xs tracking-wide sm:flex-row sm:items-center sm:justify-between">
           <p>
@@ -117,6 +128,9 @@ export function Footer() {
             {site.memberships.join(", ")}
           </p>
         </div>
+        <p className="container-page pb-6 text-[0.6875rem] leading-relaxed text-ivory-muted/80">
+          {marqueDisclaimer}
+        </p>
       </div>
     </footer>
   );

@@ -23,6 +23,8 @@ All of them are in `content/site.ts` and render as dashed badges on the site:
 - Founder's full name (About page)
 - Business hours (footer, Contact)
 - Beverly Hills street address (Contact), if it should be published
-- Facebook, Instagram, and iATN profile URLs (footer, JSON-LD `sameAs`)
+- iATN profile URL (footer, JSON-LD `sameAs`)
+
+Marque logos (Ferrari, Lamborghini, Bugatti) are shown at the client's request with a non-affiliation notice (`content/marques.ts`); they are low-resolution crops from the old site, so swap in proper vector files if usable.
 
 Also: the email provider in `app/contact/actions.ts`, a vector logo (`components/Wordmark.tsx` is a typographic stand-in), and confirmation of the production domain.

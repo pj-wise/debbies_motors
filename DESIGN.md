@@ -65,6 +65,14 @@ hairline rules, numbered sections, and one disciplined racing red. Restrained, e
 
 ### Motion
 
+- **Hero load sequence:** the headline reveals line by line behind a mask, the lead text and CTAs fade up in a stagger, the eyebrow rule draws in red, and the photo settles from a 1.12× scale over 3s.
+- **Scroll-driven (CSS `animation-timeline`, no JS):** section rules draw left-to-right, the founder photo wipes up from the bottom, the "2016" outline numeral and engine sketches drift, the hero photo moves in parallax, rate figures roll like an odometer, timeline markers pop in, a capability strip slides with scroll (never auto-plays), and the footer wordmark rises into view.
+- **Hover:** buttons fill from the left, link underlines sweep in, and service rows draw a red rule while the icon box fills charcoal.
+- **Page transitions:** React `<ViewTransition>` gives a soft fade-and-rise between pages, with the header anchored.
+- All of it is gated on `prefers-reduced-motion: no-preference`, and the scroll effects render statically in browsers without scroll timelines.
+
+### Motion (base)
+
 - A gentle fade-and-rise (`12px`, 700 ms) on `.reveal` elements, done with **CSS scroll-driven animations**
   (`animation-timeline: view()`). It needs no JavaScript and only runs inside
   `@media (prefers-reduced-motion: no-preference)` and `@supports`.
