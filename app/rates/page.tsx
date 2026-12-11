@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ButtonLink";
 import { FAQAccordion } from "@/components/FAQAccordion";
+import { JsonLd } from "@/components/JsonLd";
 import { PageIntro } from "@/components/PageIntro";
+import { siteFaqSchema } from "@/lib/jsonld";
 import { RateCard } from "@/components/RateCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { faq } from "@/content/faq";
@@ -11,27 +13,18 @@ import { PageTransition } from "@/components/PageTransition";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Rates & FAQ",
+  title: "Exotic Car Service Rates & FAQ, Beverly Hills",
   description:
     "Consultation from $355/hour by appointment only; mechanical and technical assistance from $395/hour for registered customers. Payment methods, service area and how to get started.",
   path: "/rates",
 });
 
 export default function RatesPage() {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer.join(" ") },
-    })),
-  };
-
   return (
     <PageTransition>
       <div>
         <PageIntro
+          breadcrumbs={[{ name: "Rates & FAQ", path: "/rates" }]}
           eyebrow="Rates & FAQ"
           title="Rates, terms and common questions."
           lead="Hourly rates, by appointment only. Estimates are charged as consultation services."
@@ -111,10 +104,7 @@ export default function RatesPage() {
           </div>
         </section>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={siteFaqSchema()} />
       </div>
     </PageTransition>
   );

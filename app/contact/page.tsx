@@ -12,9 +12,9 @@ import { PageTransition } from "@/components/PageTransition";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Contact",
+  title: "Book a Ferrari Consultation in Beverly Hills",
   description:
-    "Book a consultation, apply to join the team, or submit references. Workshop in Beverly Hills, mailing address in Gardena, California.",
+    "Book a consultation with an independent Ferrari and exotic car specialist in Beverly Hills. Call (310) 600-5603 or send an inquiry. Careers and references also welcome.",
   path: "/contact",
 });
 
@@ -24,6 +24,7 @@ export default function ContactPage() {
     <PageTransition>
       <div>
         <PageIntro
+          breadcrumbs={[{ name: "Contact", path: "/contact" }]}
           eyebrow="Contact"
           title="Three ways to get in touch."
           lead="Choose the pathway that fits: a general inquiry or consultation, a job application, or references for an applicant."

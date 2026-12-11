@@ -23,7 +23,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: Exotic Italian Automobile Specialist, Beverly Hills`,
+    default: `Ferrari & Exotic Car Specialist in Beverly Hills, CA · ${site.name}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -36,6 +36,13 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
+  category: "automotive",
+  other: {
+    "geo.region": "US-CA",
+    "geo.placename": "Beverly Hills",
+    "geo.position": "34.0736;-118.4004",
+    ICBM: "34.0736, -118.4004",
+  },
 };
 
 export const viewport: Viewport = {

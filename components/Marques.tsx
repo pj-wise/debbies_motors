@@ -1,16 +1,9 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
+import Link from "next/link";
+import { marqueLogos } from "@/components/marqueLogos";
 import { marqueDisclaimer, marques } from "@/content/marques";
-import ferrari from "@/public/images/marque-ferrari.png";
-import lamborghini from "@/public/images/marque-lamborghini.png";
-import bugatti from "@/public/images/marque-bugatti.png";
 
-const logos: Record<(typeof marques)[number]["id"], StaticImageData> = {
-  ferrari,
-  lamborghini,
-  bugatti,
-};
-
-/** "Marques serviced" band: small monochrome badges, named, with a non-affiliation notice. */
+/** "Marques serviced" band: small monochrome badges linking to each marque page. */
 export function Marques() {
   return (
     <section aria-labelledby="marques-title" className="border-y border-rule">
@@ -22,21 +15,31 @@ export function Marques() {
           <p className="mt-2 font-display text-[1.375rem] leading-snug text-ink italic">
             Exotic Italian, and beyond.
           </p>
+          <Link
+            href="/marques"
+            className="-my-3 mt-1 inline-block py-3 label text-stone underline-offset-4 hover:text-ink hover:underline"
+          >
+            All marques
+          </Link>
         </div>
         <ul className="flex items-end justify-between gap-6 sm:justify-start sm:gap-14 md:col-span-5">
           {marques.map((m, i) => (
-            <li
-              key={m.id}
-              className="reveal flex flex-col items-center gap-3"
-              style={{ animationRangeEnd: `cover ${18 + i * 5}%` }}
-            >
-              <Image
-                src={logos[m.id]}
-                alt={`${m.name} logo`}
-                sizes="96px"
-                className="h-12 w-auto opacity-85 transition-opacity duration-300 hover:opacity-100 md:h-14"
-              />
-              <span className="label text-stone">{m.name}</span>
+            <li key={m.id} className="reveal" style={{ animationRangeEnd: `cover ${18 + i * 5}%` }}>
+              <Link
+                href={m.href}
+                className="group flex flex-col items-center gap-3"
+                aria-label={`${m.name} specialist`}
+              >
+                <Image
+                  src={marqueLogos[m.id]}
+                  alt=""
+                  sizes="96px"
+                  className="h-12 w-auto opacity-85 transition-opacity duration-300 group-hover:opacity-100 md:h-14"
+                />
+                <span className="label text-stone transition-colors group-hover:text-rosso">
+                  {m.name}
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

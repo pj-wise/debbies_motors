@@ -11,7 +11,7 @@ import { PageTransition } from "@/components/PageTransition";
 import sketchImage from "@/public/images/engine-sketch.webp";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About Our Beverly Hills Exotic Car Workshop",
   description:
     "Raised in a family of craftsmen, mechanics and blacksmiths, restoring Italian super sport cars in the US since 2010, and founder of Debbie Motors in Beverly Hills in 2016.",
   path: "/about",
@@ -23,6 +23,7 @@ export default function AboutPage() {
     <PageTransition>
       <div>
         <PageIntro
+          breadcrumbs={[{ name: "About", path: "/about" }]}
           eyebrow="About · Heritage"
           title={
             <>

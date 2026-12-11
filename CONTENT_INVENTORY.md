@@ -106,3 +106,8 @@ Form fields: Name \* · Email \* · Phone · Address · Message · [Send]
 
 All originals are preserved in `/public/images/source` with descriptive names and their real extensions.
 Derivatives are regenerated with `npm run images` (`scripts/optimize-images.mjs`).
+
+## Added for SEO (2026-12-11)
+
+- `/marques`, `/marques/ferrari`, `/marques/lamborghini`, `/marques/bugatti`: copy composed only from facts already on the old site (services, rates, 15-mile radius, founder history, dates). No customer cars, testimonials or factory accreditation claimed; each page states it is independent and not affiliated.
+- `/service-area`: neighbourhood list within the 15-mile radius stated on the old site; distances computed from approximate centroids.

@@ -81,8 +81,22 @@ export default function HomePage() {
                 className="load-fade mt-6 max-w-[46ch] text-lead text-ivory-muted"
                 style={{ "--i": 5 } as React.CSSProperties}
               >
-                An independent workshop for older Ferraris and other exotic Italian cars:
-                restoration, custom modification and advanced diagnostics, by appointment.
+                An independent Beverly Hills specialist for{" "}
+                <Link
+                  href="/marques/ferrari"
+                  className="text-ivory underline decoration-brass-light/60 underline-offset-4 hover:decoration-ivory"
+                >
+                  Ferrari
+                </Link>
+                ,{" "}
+                <Link
+                  href="/marques/lamborghini"
+                  className="text-ivory underline decoration-brass-light/60 underline-offset-4 hover:decoration-ivory"
+                >
+                  Lamborghini
+                </Link>{" "}
+                and other exotic Italian cars: restoration, custom modification and advanced
+                diagnostics, by appointment.
               </p>
               <div
                 className="load-fade mt-9 flex flex-col gap-3 sm:flex-row"

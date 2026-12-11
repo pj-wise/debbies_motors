@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import { Wordmark } from "@/components/Wordmark";
 import { marqueDisclaimer } from "@/content/marques";
 import { MaybeTodo, Todo } from "@/components/Todo";
-import { bookingCta, isTodo, mainNav, site } from "@/content/site";
+import { bookingCta, isTodo, mainNav, site, specialismNav } from "@/content/site";
 
 async function CurrentYear() {
   "use cache";
@@ -97,6 +97,19 @@ export function Footer() {
           <h3 className="font-sans label text-brass-light">Pages</h3>
           <ul className="mt-2 text-sm">
             {mainNav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-11 items-center hover:text-ivory"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-8 font-sans label text-brass-light">Specialisms</h3>
+          <ul className="mt-2 text-sm">
+            {specialismNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

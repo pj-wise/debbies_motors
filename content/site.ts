@@ -12,7 +12,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.debbiemotors.com",
   foundingYear: 2016,
   description:
-    "Independent specialist workshop in Beverly Hills, California, for older Ferraris and other exotic Italian automobiles: restoration, custom modification, and advanced diagnostics since 2016.",
+    "Independent Ferrari, Lamborghini and exotic Italian car specialist in Beverly Hills since 2016: restoration, diagnostics, inspections and mobile service.",
   founderName: TODO("founder's full name"),
   email: "info@debbiemotors.com",
   phone: { display: "(310) 600-5603", href: "tel:+13106005603", e164: "+1-310-600-5603" },
@@ -55,6 +55,15 @@ export const mainNav: NavItem[] = [
   { href: "/about", label: "About" },
   { href: "/rates", label: "Rates & FAQ" },
   { href: "/contact", label: "Contact" },
+];
+
+/** Secondary links (footer "Specialisms" column, sitemap). */
+export const specialismNav: NavItem[] = [
+  { href: "/marques", label: "All marques" },
+  { href: "/marques/ferrari", label: "Ferrari specialist" },
+  { href: "/marques/lamborghini", label: "Lamborghini specialist" },
+  { href: "/marques/bugatti", label: "Bugatti specialist" },
+  { href: "/service-area", label: "Service area" },
 ];
 
 export const bookingCta = { href: "/contact#inquiry", label: "Book a Consultation" } as const;

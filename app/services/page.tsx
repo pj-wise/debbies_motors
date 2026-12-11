@@ -9,9 +9,9 @@ import { PageTransition } from "@/components/PageTransition";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Services",
+  title: "Exotic Car Services in Beverly Hills, CA",
   description:
-    "Diagnostics and electronics, vintage LUCAS systems, restoration and custom work, pre-purchase inspection, importation and California smog compliance, and mobile and event support for exotic Italian cars.",
+    "Ferrari and exotic car services in Beverly Hills: diagnostics, vintage LUCAS electrics, restoration, pre-purchase inspection, importation, smog compliance and mobile service.",
   path: "/services",
 });
 
@@ -21,6 +21,7 @@ export default function ServicesPage() {
     <PageTransition>
       <div>
         <PageIntro
+          breadcrumbs={[{ name: "Services", path: "/services" }]}
           eyebrow="Services"
           title="Five service pillars, one methodical approach."
           lead="Exotic Italian restoration, custom modification and advanced diagnostics, grouped so you can find what your car needs at a glance."

@@ -16,6 +16,10 @@ npm run images       # regenerate /public/images from debbie_motors_assets/
 - **Forms** post to `app/contact/actions.ts`. Delivery is stubbed: see `TODO(email)` (Resend example included).
 - Set `NEXT_PUBLIC_SITE_URL` if the production domain isn't `https://www.debbiemotors.com`.
 
+## SEO
+
+See `SEO.md` for the marque and area targeting, the structured data, and the off-site checklist (Google Business Profile, reviews, Search Console).
+
 ## Placeholders to fill (search for `[[TODO`)
 
 All of them are in `content/site.ts` and render as dashed badges on the site:
